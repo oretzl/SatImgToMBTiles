@@ -8,7 +8,8 @@ on the DJI RC Plus / RC Pro.
 
 ## Quick start (Windows)
 
-1. Put the images and their world files into a subfolder of `source.jpg\` (one subfolder per area):
+1. Download Orthofotos / Satellite Images into sourcefolder (e.g. https://geodaten.bgld.gv.at/de/downloads/hoehenmodelle-orthofotos.html)
+2. Put the images and their world files into a subfolder of `source.jpg\` (one subfolder per area):
    ```
    source.jpg\
        Weiden_am_See\
@@ -17,17 +18,23 @@ on the DJI RC Plus / RC Pro.
            7931-08.jpg
            7931-08.jgw
    ```
-2. Check what the script detects (CRS, location, zoom levels, output files, disk space):
+3. Check what the script detects (CRS, location, zoom levels, output files, disk space):
    ```
    run.bat --per-folder --info
    ```
-3. Convert:
+4. Sample Conversation Call #1
    ```
    run.bat --per-folder --src-crs EPSG:31259
    ```
    This writes one file per subfolder, e.g. `output\Weiden_am_See.mbtiles`.
    For another location: `run.bat -i D:\Ortho\Weiden_am_See -o D:\Maps --src-crs EPSG:31259`
    creates `D:\Maps\Weiden_am_See.mbtiles`. Use `-f` to choose another filename.
+
+4. Sample Conversation Call #2
+   ```
+   \run.ps1 -i .\source.jpg\Weiden_am_See\ -o .\target.mbtiles\ --src-crs EPSG:31259 --description "MBTiles for usage on 'DJI RC Plus 2' created based on https://geodaten.bgld.gv.at/de/downloads/hoehenmodelle-orthofotos.html by oliver retzl" --attribution "Map material licensed on https://creativecommons.org/licenses/by/4.0/deed.de"
+   ```
+
 
 `run.bat` and `run.ps1` do the same thing; `run.bat` just calls `run.ps1`. On the first start they create a
 local Python environment in `.venv\` and install the dependencies from `requirements.txt`.
